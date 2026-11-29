@@ -26,7 +26,7 @@ Run ``python scripts/grpo_diagnostics.py`` to print a worked cheat-sheet table.
 
 from __future__ import annotations
 
-from math import comb
+from math import lgamma
 
 import numpy as np
 
@@ -64,15 +64,22 @@ def expected_gradient(p, G):
 
     The finite sum ``(1/G) sum_{k=1}^{G-1} C(G,k) p^k (1-p)^(G-k) sqrt(k(G-k))``.
     This is exact (no asymptotics); ``attenuation`` is its large-G expansion.
+
+    The binomial weights are formed in log space, so the sum stays finite and
+    accurate for any G (``comb(G, k)`` alone overflows a float past G ~ 1030).
     """
     p = np.asarray(p, dtype=float)
     ks = np.arange(1, G)
-    coef = np.array([comb(G, int(k)) for k in ks], dtype=float)
+    log_coef = lgamma(G + 1) - np.array(
+        [lgamma(k + 1) + lgamma(G - k + 1) for k in ks.tolist()])
     root = np.sqrt(ks * (G - ks))
-    # outer over a (possibly array) p
-    pk = p[..., None] ** ks
-    qk = (1.0 - p[..., None]) ** (G - ks)
-    return (coef * root * pk * qk).sum(-1) / G
+    # outer over a (possibly array) p; log(0) = -inf gives a zero weight
+    with np.errstate(divide="ignore"):
+        log_p = np.log(p)[..., None]
+        log_q = np.log1p(-p)[..., None]
+    with np.errstate(invalid="ignore"):
+        log_w = log_coef + ks * log_p + (G - ks) * log_q
+    return (root * np.exp(log_w)).sum(-1) / G
 
 
 def attenuation(p, G):
