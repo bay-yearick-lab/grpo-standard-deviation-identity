@@ -5,6 +5,7 @@
     <a href="https://arxiv.org/abs/2607.00152"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2607.00152-b31b1b.svg"></a>
     <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
     <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12-blue.svg">
+    <a href="https://github.com/bay-yearick-lab/grpo-standard-deviation-identity/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/bay-yearick-lab/grpo-standard-deviation-identity/actions/workflows/tests.yml/badge.svg"></a>
   </p>
 </p>
 
@@ -83,6 +84,7 @@ gd.per_prompt_gradient(3, 8)        # 0.4841  -> this group's gradient gain
 git clone https://github.com/bay-yearick-lab/grpo-standard-deviation-identity.git
 cd grpo-standard-deviation-identity
 
+uv run pytest                               # unit tests for the diagnostics API + the numerical checks
 uv run python scripts/checks.py             # numerical checks, incl. the general vector identity
 uv run python scripts/grpo_diagnostics.py   # the closed forms as an API + a worked cheat sheet
 uv run python scripts/experiment_dynamics.py# controlled GRPO run -> fig_experiment.pdf (CPU, no LLM)
@@ -113,6 +115,7 @@ scripts/experiment_dynamics.py  controlled GRPO/Dr.GRPO/DAPO run -> fig_experime
 scripts/figstyle.py             shared figure style
 scripts/make_figures.py         theory exhibits + DAPO consistency check
 scripts/analyze_rollouts.py     real-data exhibit + tables
+tests/                          pytest suite: diagnostics API vs. independent computations
 scripts/digitize_dapo.py        digitize DAPO Fig. 3b discard curve
 data/dapo/                      digitized DAPO discard curve (CSV; source in its header)
 ```
