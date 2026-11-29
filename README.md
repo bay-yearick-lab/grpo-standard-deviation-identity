@@ -16,6 +16,13 @@
 
 ---
 
+**In plain terms:** GRPO and its variants Dr. GRPO and DAPO are
+reinforcement-learning recipes for training LLMs to reason on problems with
+checkable answers. This paper and code show that GRPO's update for a prompt is
+exactly as large as the disagreement among the model's own sampled answers, and
+turn that into closed-form rules for how many samples to draw per prompt and how
+many prompts are wasted. The formulas ship as a small Python diagnostics API.
+
 A short note giving the exact finite-group identity behind GRPO's reward
 standardization. The center is one identity, and it holds **in any dimension**:
 for binary verifiable rewards with $k$ of $G$ samples correct, **the per-prompt
