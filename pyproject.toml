@@ -23,3 +23,13 @@ Homepage = "https://github.com/bay-yearick-lab/grpo-standard-deviation-identity"
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+addopts = "-ra --strict-markers"
